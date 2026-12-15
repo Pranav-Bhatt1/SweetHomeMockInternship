@@ -354,8 +354,7 @@ public class HomePrintableComponent extends JComponent implements Printable {
         furnitureFilter = furnitureTable.getFurnitureFilter();
         furnitureTable.setFurnitureFilter(new FurnitureTable.FurnitureFilter() {
             public boolean include(Home home, HomePieceOfFurniture piece) {
-              // Print furniture of every viewable level (not only the selected one)
-              // because the plan is now printed for every viewable level too
+              // Print furniture at all viewable levels when the plan or the 3D view is printed
               return (furnitureFilter == null || furnitureFilter.include(home, piece))
                   && (piece.getLevel() == null || piece.getLevel().isViewable());
             }
@@ -368,7 +367,7 @@ public class HomePrintableComponent extends JComponent implements Printable {
         pageExists = ((Printable)furnitureView).print(g2D, pageFormat, page);
       } finally {
         if (furnitureTable != null) {
-          // Restore previous filter, even if printing failed
+          // Restore previous filter
           furnitureTable.setFurnitureFilter(furnitureFilter);
         }
       }

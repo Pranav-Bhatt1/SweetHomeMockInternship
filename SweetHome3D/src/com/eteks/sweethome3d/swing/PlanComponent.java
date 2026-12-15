@@ -2004,28 +2004,24 @@ public class PlanComponent extends JComponent implements PlanView, Scrollable, P
   }
   
   /**
-   * Prints this component plan at the scale given in the home print attributes or at a scale
+   * Prints this component plan at the scale given in the home print attributes or at a scale 
    * that makes it fill <code>pageFormat</code> imageable size if this attribute is <code>null</code>.
-   * If the home has levels, page <code>pageIndex</code> is the plan of the viewable level
-   * at that position, in the order of home levels. The selected level is always restored.
+   * If home has levels, each viewable level is printed on its own page.
    */
   public int print(Graphics g, PageFormat pageFormat, int pageIndex) {
     List<Level> levels = this.home.getLevels();
     if (levels.isEmpty()) {
-      // Home without levels: print its plan as before
       return printSelectedLevel(g, pageFormat, pageIndex);
     }
-    // Find the viewable level matching pageIndex
+    // Search the viewable level printed at pageIndex
     int viewableLevelIndex = 0;
     for (Level level : levels) {
       if (level.isViewable()) {
         if (viewableLevelIndex == pageIndex) {
-          // The plan paints only the selected level, so select this level temporarily
-          // and restore the level selected by the user in finally, even if printing fails
+          // Select level while it's printed, then restore the previously selected level
           Level selectedLevel = this.home.getSelectedLevel();
           try {
             this.home.setSelectedLevel(level);
-            // Each level gets one page
             return printSelectedLevel(g, pageFormat, 0);
           } finally {
             this.home.setSelectedLevel(selectedLevel);
@@ -2038,10 +2034,10 @@ public class PlanComponent extends JComponent implements PlanView, Scrollable, P
   }
 
   /**
-   * Prints the plan of the selected level (the original print method of this class).
+   * Prints the plan at the selected level.
    */
   private int printSelectedLevel(Graphics g, PageFormat pageFormat, int pageIndex) {
-    List<Selectable> printedItems = getPaintedItems();
+    List<Selectable> printedItems = getPaintedItems(); 
     Rectangle2D printedItemBounds = getItemsBounds(g, printedItems);
     if (printedItemBounds != null) {
       double imageableX = pageFormat.getImageableX();

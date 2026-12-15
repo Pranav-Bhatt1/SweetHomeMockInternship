@@ -750,7 +750,6 @@ public class FurnitureTable extends JTable implements View, Printable {
           return headerRendererLabel;
         }
       };
-    // Print the columns displayed in this table
     List<TableColumn> columnsToPrint = new ArrayList<TableColumn>();
     boolean levelColumnDisplayed = false;
     for (int columnIndex = 0, n = columnModel.getColumnCount(); columnIndex < n; columnIndex++) {
@@ -760,9 +759,7 @@ public class FurnitureTable extends JTable implements View, Printable {
         levelColumnDisplayed = true;
       }
     }
-    // Printed furniture comes from every level, so add the Level column at the end
-    // if the home has levels and the column is hidden on screen.
-    // Only this printed copy of the columns changes: the on-screen table stays as it is
+    // Add level column if it's not displayed, to show the level of each printed piece
     Home home = (Home)((FurnitureTreeTableModel)getModel()).getRoot();
     if (!levelColumnDisplayed
         && !home.getLevels().isEmpty()) {
@@ -823,8 +820,7 @@ public class FurnitureTable extends JTable implements View, Printable {
         Printable printable = getPrintable(PrintMode.FIT_WIDTH, null, null);
         return printable.print(g, pageFormat, pageIndex);
       } finally {
-        // Restore column model and grid color to their previous values,
-        // even if printing failed, so the on-screen columns never change
+        // Restore column model and grid color to their previous values
         setColumnModel(oldColumnModel);
         setGridColor(oldGridColor);
       }
