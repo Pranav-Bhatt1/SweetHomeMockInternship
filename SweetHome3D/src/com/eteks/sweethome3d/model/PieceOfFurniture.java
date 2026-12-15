@@ -58,6 +58,16 @@ public interface PieceOfFurniture {
   public abstract float getWidth();
 
   /**
+   * Returns the volume of this piece of furniture, calculated as
+   * <code>width * depth * height</code>.
+   * This is a default method so that catalog and home furniture
+   * share the same calculation without each class repeating it.
+   */
+  public default float getVolume() {
+    return getWidth() * getDepth() * getHeight();
+  }
+
+  /**
    * Returns the elevation of this piece of furniture.
    */
   public abstract float getElevation();
