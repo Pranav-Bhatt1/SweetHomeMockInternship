@@ -1350,7 +1350,6 @@ public class FurnitureTable extends JTable implements View, Printable {
               }
             };
         case VOLUME :
-          // Volume reuses the length format, as the assignment asks
           return new SizeRenderer() {
               @Override
               public Component getTableCellRendererComponent(JTable table,

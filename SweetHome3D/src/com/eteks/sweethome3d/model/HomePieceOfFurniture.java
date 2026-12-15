@@ -104,7 +104,6 @@ public class HomePieceOfFurniture extends HomeObject implements PieceOfFurniture
       });
     SORTABLE_PROPERTY_COMPARATORS.put(SortableProperty.VOLUME, new Comparator<HomePieceOfFurniture>() {
         public int compare(HomePieceOfFurniture piece1, HomePieceOfFurniture piece2) {
-          // Volume isn't stored in a field: compare the values calculated from each piece's size
           return HomePieceOfFurniture.compare(piece1.getVolume(), piece2.getVolume());
         }
       });
